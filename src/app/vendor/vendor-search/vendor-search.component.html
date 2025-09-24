@@ -1,0 +1,57 @@
+<mat-card>
+  <h2>Search Vendor</h2>
+  <form (ngSubmit)="searchVendor()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Vendor Name</mat-label>
+      <input matInput [(ngModel)]="q" name="q" />
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit">Search</button>
+  </form>
+
+  <div *ngIf="vendors && vendors.length > 0">
+    <h3>Results:</h3>
+
+    <table mat-table [dataSource]="vendors" class="mat-elevation-z8 full-width">
+
+      <!-- ID -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let vendor">{{ vendor.id }}</td>
+      </ng-container>
+
+      <!-- Company Name -->
+      <ng-container matColumnDef="companyname">
+        <th mat-header-cell *matHeaderCellDef>Company Name</th>
+        <td mat-cell *matCellDef="let vendor">{{ vendor.companyname }}</td>
+      </ng-container>
+
+      <!-- Email -->
+      <ng-container matColumnDef="emailaddress">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let vendor">{{ vendor.emailaddress || 'N/A' }}</td>
+      </ng-container>
+
+      <!-- Phone -->
+      <ng-container matColumnDef="phone1">
+        <th mat-header-cell *matHeaderCellDef>Phone</th>
+        <td mat-cell *matCellDef="let vendor">{{ vendor.Phone1 }}</td>
+      </ng-container>
+
+      <!-- Account No -->
+      <ng-container matColumnDef="accountno1">
+        <th mat-header-cell *matHeaderCellDef>Account No</th>
+        <td mat-cell *matCellDef="let vendor">{{ vendor.accountno1 }}</td>
+      </ng-container>
+
+      <!-- Bank -->
+      <ng-container matColumnDef="accountname1">
+        <th mat-header-cell *matHeaderCellDef>Bank</th>
+        <td mat-cell *matCellDef="let vendor">{{ vendor.accountname1 }}</td>
+      </ng-container>
+
+      <!-- Header and Row declarations -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</mat-card>

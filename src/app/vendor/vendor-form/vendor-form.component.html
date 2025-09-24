@@ -1,0 +1,51 @@
+<div class="vendor-form">
+  <mat-card>
+    <mat-card-title>Create Vendor</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="vendorForm" (ngSubmit)="submit()">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Company Name</mat-label>
+            <input matInput formControlName="companyname" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>CAC Registration Number</mat-label>
+            <input matInput formControlName="cacregistrationno" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="Phone1" />
+          </mat-form-field>
+
+          
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Company Address</mat-label>
+            <textarea matInput formControlName="companyaddress"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Account No</mat-label>
+            <input matInput formControlName="accountno1" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Account Name</mat-label>
+            <input matInput formControlName="accountname1" />
+          </mat-form-field>
+
+        
+        </div>
+
+        <button mat-raised-button color="primary" [disabled]="loading">
+          {{ loading ? 'Saving...' : 'Save Vendor' }}
+        </button>
+
+        <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
